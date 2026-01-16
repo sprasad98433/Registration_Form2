@@ -12,16 +12,16 @@ Public Class Registration
         lblMessage.Text = ""
         lblMessage.ForeColor = Drawing.Color.Red
 
-        'Server side Validation
 
-        ' Name
+
+
         If String.IsNullOrWhiteSpace(txtName.Text) Then
             lblMessage.Text = "Name is required"
             txtName.Focus()
             Exit Sub
         End If
 
-        ' Email
+
         If String.IsNullOrWhiteSpace(txtEmail.Text) Then
             lblMessage.Text = "Email is required"
             txtEmail.Focus()
@@ -35,7 +35,7 @@ Public Class Registration
             Exit Sub
         End If
 
-        ' Phone
+
         If String.IsNullOrWhiteSpace(txtPhone.Text) OrElse
            txtPhone.Text.Length <> 10 OrElse
            Not IsNumeric(txtPhone.Text) Then
@@ -44,20 +44,20 @@ Public Class Registration
             Exit Sub
         End If
 
-        ' Address
+
         If String.IsNullOrWhiteSpace(txtAddress.Text) Then
             lblMessage.Text = "Address is required"
             txtAddress.Focus()
             Exit Sub
         End If
 
-        ' Gender
+
         If rblGender.SelectedIndex = -1 Then
             lblMessage.Text = "Please select gender"
             Exit Sub
         End If
 
-        ' Password
+
         If String.IsNullOrWhiteSpace(txtPassword.Text) Then
             lblMessage.Text = "Password is required"
             txtPassword.Focus()
@@ -70,16 +70,14 @@ Public Class Registration
             Exit Sub
         End If
 
-        ' Confirm Password
+
         If txtPassword.Text <> txtConfirmPassword.Text Then
             lblMessage.Text = "Password and Confirm Password do not match"
             txtConfirmPassword.Focus()
             Exit Sub
         End If
 
-        '==============================
-        ' DATABASE INSERT (SAFE ZONE)
-        '==============================
+
 
         Dim conStr As String =
             "Data Source=SHAILLAP;Initial Catalog=RegistrationDB;Integrated Security=True"
